@@ -1,48 +1,48 @@
 # Mendelius Web
 
-Sitio web estático de [Mendelius](https://www.mendelius.com), el juego educativo de naipes para aprender Genética mendeliana. Migrado de WordPress a un sitio estático generado con [Astro](https://astro.build).
+Static website for [Mendelius](https://www.mendelius.com), the educational card game to learn Mendelian genetics. Migrated from WordPress to a static site built with [Astro](https://astro.build).
 
-## Características
+## Features
 
-- **4 idiomas**: español, inglés, francés y alemán. Contenido íntegro en Markdown dentro de `src/content/{es,en,fr,de}`.
-- **Rutas limpias**: las páginas en español usan URLs planas (`/juego/instrucciones/`) y las de los demás idiomas llevan prefijo (`/en/game-rules/`, `/fr/regle-du-jeu/`, `/de/spielanleitung/`). Las homes de idioma viven en `/`, `/en/`, `/fr/` y `/de/`.
-- **Enlaces localizados**: el selector de idioma (`ES/EN/FR/DE`) enlaza la misma página en cada idioma, con `hreflang` y canonical.
-- **Juego web**: la app del juego está espejada en `public/game/` y se sirve en `/game/` (reservado para el host, al margen de las páginas de contenido).
-- **Bestiario y redes**: el Bestiario enlaza al álbum de Flickr; las redes (Twitter/Facebook) están en el footer.
+- **4 languages**: Spanish, English, French and German. All content lives in Markdown under `src/content/{es,en,fr,de}`.
+- **Clean routes**: Spanish pages use flat URLs (`/juego/instrucciones/`) and the other languages are prefixed (`/en/game-rules/`, `/fr/regle-du-jeu/`, `/de/spielanleitung/`). Locale home pages live at `/`, `/en/`, `/fr/` and `/de/`.
+- **Localized links**: the language switcher (`ES/EN/FR/DE`) links the same page in each language, with `hreflang` and canonical tags.
+- **Web game**: the game app is mirrored under `public/game/` and served at `/game/` (reserved for the host, outside the content pages).
+- **Bestiary & social**: the Bestiary links to the Flickr album; social links (Twitter/Facebook) live in the footer.
 
-## Estructura
+## Project structure
 
 ```text
 /
 ├── public/
-│   ├── assets/          # imágenes, PDFs y recursos descargados de WP
-│   └── game/            # app web del juego
+│   ├── assets/          # images, PDFs and resources downloaded from WP
+│   └── game/            # web game app
 ├── scripts/
-│   └── extract.mjs      # extrae páginas y assets desde WordPress a Markdown
+│   └── extract.mjs      # extracts pages and assets from WordPress to Markdown
 ├── src/
-│   ├── content/         # colección `pages` (Markdown por idioma)
+│   ├── content/         # `pages` collection (Markdown per language)
 │   ├── layouts/
-│   │   └── Base.astro   # header, menú, selector de idioma, footer, SEO
+│   │   └── Base.astro   # header, menu, language switcher, footer, SEO
 │   ├── lib/
-│   │   └── site.ts      # locales, rutas, enlaces sociales, Bestiario
+│   │   └── site.ts      # locales, routes, social links, Bestiary
 │   ├── pages/
-│   │   └── [...slug].astro  # generación estática de todas las rutas
+│   │   └── [...slug].astro  # static generation of every route
 │   └── styles/
 │       └── global.css
 └── package.json
 ```
 
-## Comandos
+## Commands
 
-| Comando                   | Acción                                       |
-| :------------------------ | :------------------------------------------- |
-| `npm install`             | Instala dependencias                         |
-| `npm run dev`             | Servidor local en `localhost:4321`           |
-| `npm run build`           | Genera el sitio estático en `./dist/`        |
-| `npm run preview`         | Previsualiza el build local                  |
-| `npm run astro ...`       | CLI de Astro                                 |
-| `node scripts/extract.mjs`| Re-extrae contenido y assets desde WordPress |
+| Command                       | Action                                    |
+| :---------------------------- | :---------------------------------------- |
+| `npm install`                 | Install dependencies                      |
+| `npm run dev`                 | Start the local dev server at `localhost:4321` |
+| `npm run build`               | Build the static site to `./dist/`        |
+| `npm run preview`             | Preview the production build locally      |
+| `npm run astro ...`           | Astro CLI                                 |
+| `node scripts/extract.mjs`    | Re-extract content and assets from WordPress |
 
-## Despliegue
+## Deployment
 
-Deploy automático a GitHub Pages mediante el workflow de `.github/workflows/deploy.yml` (disparado en `push` a `main`). El sitio se publica bajo el dominio `www.mendelius.com` (fichero `CNAME`), con las rutas absolutas definidas en `astro.config.mjs` y `src/lib/site.ts`.
+Automatic deployment to GitHub Pages via the workflow in `.github/workflows/deploy.yml` (triggered on `push` to `main`). The site is published under the `www.mendelius.com` domain (`CNAME` file), with absolute URLs defined in `astro.config.mjs` and `src/lib/site.ts`.
