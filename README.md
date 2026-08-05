@@ -1,43 +1,48 @@
-# Astro Starter Kit: Minimal
+# Mendelius Web
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Sitio web estático de [Mendelius](https://www.mendelius.com), el juego educativo de naipes para aprender Genética mendeliana. Migrado de WordPress a un sitio estático generado con [Astro](https://astro.build).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Características
 
-## 🚀 Project Structure
+- **4 idiomas**: español, inglés, francés y alemán. Contenido íntegro en Markdown dentro de `src/content/{es,en,fr,de}`.
+- **Rutas limpias**: las páginas en español usan URLs planas (`/juego/instrucciones/`) y las de los demás idiomas llevan prefijo (`/en/game-rules/`, `/fr/regle-du-jeu/`, `/de/spielanleitung/`). Las homes de idioma viven en `/`, `/en/`, `/fr/` y `/de/`.
+- **Enlaces localizados**: el selector de idioma (`ES/EN/FR/DE`) enlaza la misma página en cada idioma, con `hreflang` y canonical.
+- **Juego web**: la app del juego está espejada en `public/game/` y se sirve en `/game/` (reservado para el host, al margen de las páginas de contenido).
+- **Bestiario y redes**: el Bestiario enlaza al álbum de Flickr; las redes (Twitter/Facebook) están en el footer.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura
 
 ```text
 /
 ├── public/
+│   ├── assets/          # imágenes, PDFs y recursos descargados de WP
+│   └── game/            # app web del juego
+├── scripts/
+│   └── extract.mjs      # extrae páginas y assets desde WordPress a Markdown
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── content/         # colección `pages` (Markdown por idioma)
+│   ├── layouts/
+│   │   └── Base.astro   # header, menú, selector de idioma, footer, SEO
+│   ├── lib/
+│   │   └── site.ts      # locales, rutas, enlaces sociales, Bestiario
+│   ├── pages/
+│   │   └── [...slug].astro  # generación estática de todas las rutas
+│   └── styles/
+│       └── global.css
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Comandos
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Comando                   | Acción                                       |
+| :------------------------ | :------------------------------------------- |
+| `npm install`             | Instala dependencias                         |
+| `npm run dev`             | Servidor local en `localhost:4321`           |
+| `npm run build`           | Genera el sitio estático en `./dist/`        |
+| `npm run preview`         | Previsualiza el build local                  |
+| `npm run astro ...`       | CLI de Astro                                 |
+| `node scripts/extract.mjs`| Re-extrae contenido y assets desde WordPress |
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Despliegue
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Deploy automático a GitHub Pages mediante el workflow de `.github/workflows/deploy.yml` (disparado en `push` a `main`). El sitio se publica bajo el dominio `www.mendelius.com` (fichero `CNAME`), con las rutas absolutas definidas en `astro.config.mjs` y `src/lib/site.ts`.
