@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import { routeFor } from '../lib/site'
+import Base from '../layouts/Base.astro'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages')
+  return entries.map((entry) => {
+    const canonical = routeFor(entry.data.locale, entry.data.slug)
+    return { params: { slug: canonical.slice(1, -1) || undefined }, props: { entry } }
+  })
+}
+
+interface Props {
+  entry: CollectionEntry<'pages'>
+}
+
+const { entry } = Astro.props
+const entries = await getCollection('pages')
+const { Content } = await render(entry)
+---
+
+<Base page={entry} entries={entries}>
+  <article class="page">
+    {!entry.data.hideTitle && <h1>{entry.data.title}</h1>}
+    {Content && <Content />}
+  </article>
+</Base>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'
+import { getCollection } from 'astro:content'
+
+const entries = await getCollection('pages')
+const esHome = entries.find((e) => e.data.locale === 'es' && e.data.key === 'home')
+const fallback = entries.find((e) => e.data.locale === 'es' && e.data.slug === '')
+---
+
+<Base page={fallback ?? esHome ?? entries[0]} entries={entries}>
+  <article class="page not-found">
+    <h1>404 — Página no encontrada</h1>
+    <p>La página que buscas no existe o ha cambiado de dirección.</p>
+    <a class="button" href="/">Volver a la portada</a>
+  </article>
+</Base>
