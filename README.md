@@ -57,7 +57,14 @@ Also available: `<div class="alert alert-success">`, `<div class="video"><iframe
 
 ## Deploying
 
-`dist/` can be uploaded to any static host. Notes:
+Every push to `main` publishes the site on GitHub Pages (`.github/workflows/deploy.yml`), currently at
+https://marcoocram.github.io/mendelius-web/. Because that address has a subpath, the workflow builds with
+`BASE_PATH=/mendelius-web` and `scripts/base-path.mjs` prefixes every internal URL. Once a custom domain is set in
+the repository's Pages settings, the subpath disappears and the site is built for the domain root on its own.
+
+To try the subpath build locally: `BASE_PATH=/mendelius-web pnpm build`.
+
+`dist/` can also be uploaded to any other static host. Notes:
 
 - The old home URLs (`/en/home-en/`, `/fr/home-fr/`, `/de/home-du/`) redirect to `/en/`, `/fr/`, `/de/`.
 - Old media URLs (`/wp-content/uploads/…`) now live in `/uploads/…`. `public/_redirects` redirects them on Netlify and

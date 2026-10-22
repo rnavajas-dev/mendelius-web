@@ -1,9 +1,13 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import basePath from './scripts/base-path.mjs';
 
 export default defineConfig({
   site: 'https://www.mendelius.com',
   trailingSlash: 'always',
+
+  // Set BASE_PATH (e.g. /mendelius-web) to publish under a subpath such as GitHub Pages without a custom domain.
+  integrations: [basePath()],
 
   i18n: {
     locales: ['es', 'en', 'fr', 'de'],
