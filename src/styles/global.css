@@ -376,12 +376,12 @@ p {
 .content ul,
 .content ol {
   margin: 16px 0;
-  padding: 0 0 0 40px;
+  padding: 0 0 0 55px;
 }
 
+/* Markers outside the text, so they stay on the first line when an item holds paragraphs or videos. */
 .content li {
   margin-bottom: 10px;
-  list-style-position: inside;
 }
 
 .content ol li {
