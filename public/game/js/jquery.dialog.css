@@ -1,7 +1,0 @@
-/* dialogs */
-
-.cDialog { display:none; position: fixed; z-index: 2; top:0px; left:0px; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
-.cDialog .bgCDialog { position: absolute; z-index: 0; width: 100%; height: 100%; }
-.cDialog .cDialogIn { position: absolute; z-index: 1; /*top: 50%; left: 50%;*/ top: 0px; left: 0%; max-width: 80%; max-height: 80%; overflow: auto; -webkit-overflow-scrolling: touch; }
-
-.cDialog .cDialogIn { background: url(../img/bg.jpg) repeat; text-align: left; padding: 20px; -webkit-border-radius: 5px; -moz-border-radius: 5px; border-radius:5px; box-shadow: 0 0 20px rgb(100,100,100);  -webkit-box-shadow: 0 0 20px rgb(100,100,100); -moz-box-shadow: 0 0 20px rgb(100,100,100); border: 5px solid #95110E; }

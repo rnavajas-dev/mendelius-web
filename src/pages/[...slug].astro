@@ -1,29 +1,30 @@
 ---
-import { getCollection, render } from 'astro:content'
-import type { CollectionEntry } from 'astro:content'
-import { routeFor } from '../lib/site'
-import Base from '../layouts/Base.astro'
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import { homeUrl, ui } from '../i18n';
+import { ancestorsOf, langOf, pages, urlOf, type Page } from '../lib/pages';
 
-export async function getStaticPaths() {
-  const entries = await getCollection('pages')
-  return entries.map((entry) => {
-    const canonical = routeFor(entry.data.locale, entry.data.slug)
-    return { params: { slug: canonical.slice(1, -1) || undefined }, props: { entry } }
-  })
+export function getStaticPaths() {
+  return pages.map((page) => ({
+    params: { slug: urlOf(page).slice(1, -1) },
+    props: { page },
+  }));
 }
 
-interface Props {
-  entry: CollectionEntry<'pages'>
-}
+const { page } = Astro.props as { page: Page };
+const lang = langOf(page);
+const { Content } = await render(page);
 
-const { entry } = Astro.props
-const entries = await getCollection('pages')
-const { Content } = await render(entry)
+const breadcrumbs = [
+  { label: ui[lang].breadcrumbHome, url: homeUrl(lang) },
+  ...ancestorsOf(page).map((parent) => ({ label: parent.data.title, url: urlOf(parent) })),
+];
 ---
 
-<Base page={entry} entries={entries}>
-  <article class="page">
-    {!entry.data.hideTitle && <h1>{entry.data.title}</h1>}
-    {Content && <Content />}
+<Layout lang={lang} title={page.data.title} description={page.data.description} translationKey={page.data.translationKey}>
+  <PageTitle title={page.data.title} breadcrumbs={breadcrumbs} />
+  <article class="wrapper content">
+    <Content />
   </article>
-</Base>
+</Layout>

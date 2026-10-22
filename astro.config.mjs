@@ -1,8 +1,46 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
-// https://astro.build/config
 export default defineConfig({
   site: 'https://www.mendelius.com',
   trailingSlash: 'always',
+
+  i18n: {
+    locales: ['es', 'en', 'fr', 'de'],
+    defaultLocale: 'es',
+    routing: { prefixDefaultLocale: false },
+  },
+
+  // Old WordPress home URLs of each language now live at /en/, /fr/ and /de/.
+  redirects: {
+    '/en/home-en/': '/en/',
+    '/fr/home-fr/': '/fr/',
+    '/de/home-du/': '/de/',
+  },
+
+  // Same Google Fonts as the original theme, downloaded at build time and self-hosted.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Open Sans',
+      cssVariable: '--font-body',
+      weights: [400, 600, 700],
+      styles: ['normal', 'italic'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Rokkitt',
+      cssVariable: '--font-heading',
+      weights: [400, 700],
+      fallbacks: ['serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Raleway',
+      cssVariable: '--font-ui',
+      weights: [400, 600],
+      fallbacks: ['sans-serif'],
+    },
+  ],
 });

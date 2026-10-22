@@ -1,0 +1,30 @@
+---
+import { links, ui, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].cookies;
+---
+
+<div class="cookie-notice" hidden>
+  <p>{t.text} <a href={links.privacy} target="_blank" rel="noopener">{t.policy}</a>.</p>
+  <button type="button">{t.accept}</button>
+</div>
+
+<script>
+  const KEY = 'mendelius-cookies-accepted';
+  const notice = document.querySelector<HTMLElement>('.cookie-notice')!;
+  const accepted = () => {
+    try {
+      return localStorage.getItem(KEY) === '1';
+    } catch {
+      return false;
+    }
+  };
+  if (!accepted()) notice.hidden = false;
+  notice.querySelector('button')!.addEventListener('click', () => {
+    notice.hidden = true;
+    try {
+      localStorage.setItem(KEY, '1');
+    } catch {}
+  });
+</script>

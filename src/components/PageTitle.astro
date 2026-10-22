@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  /** Links shown before the current page title */
+  breadcrumbs: { label: string; url: string }[];
+}
+
+const { title, breadcrumbs } = Astro.props;
+---
+
+<div class="page-title">
+  <div class="wrapper">
+    <h1>{title}</h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      {breadcrumbs.map((crumb) => <a href={crumb.url}>{crumb.label}</a>)}
+      <span aria-current="page">{title}</span>
+    </nav>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { links } from '../i18n';
+
+const social = [
+  { name: 'Twitter', icon: 'twitter', href: links.twitter },
+  { name: 'Facebook', icon: 'facebook', href: links.facebook },
+  { name: 'Flickr', icon: 'flickr', href: links.bestiary },
+] as const;
+---
+
+<footer>
+  <div class="bottom-sidebar">
+    <div class="wrapper">
+      <ul class="social">
+        {
+          social.map((s) => (
+            <li>
+              <a href={s.href} title={s.name} target="_blank" rel="noopener">
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="google-play" href={links.googlePlay} target="_blank" rel="noopener">
+        <img src="/uploads/2020/05/google_play_logo.png" alt="Disponible en Google Play" width="140" height="42" />
+      </a>
+    </div>
+  </div>
+  <div class="page-footer"></div>
+</footer>

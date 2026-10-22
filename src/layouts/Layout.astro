@@ -1,0 +1,64 @@
+---
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieNotice from '../components/CookieNotice.astro';
+import Icon from '../components/Icon.astro';
+import { homeUrl, languages, langs, ui, type Lang } from '../i18n';
+import { translationsOf } from '../lib/pages';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  /** Page title; the home page passes nothing and gets the site tagline */
+  title?: string;
+  description?: string;
+  /** translationKey of the current page ('home' for the home pages) */
+  translationKey: string;
+}
+
+const { lang, title, description, translationKey } = Astro.props;
+const t = ui[lang];
+const fullTitle = title ? `${title} | Mendelius` : `Mendelius | ${t.tagline}`;
+
+// Existing translations go in hreflang; the switcher falls back to each language's home.
+const translations = translationsOf(translationKey);
+const switcher = Object.fromEntries(langs.map((l) => [l, translations[l] ?? homeUrl(l)])) as Record<Lang, string>;
+const site = Astro.site!;
+---
+
+<!doctype html>
+<html lang={languages[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? `Mendelius: ${t.tagline}.`} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, site)} />
+    {Object.entries(translations).map(([l, url]) => <link rel="alternate" hreflang={l} href={new URL(url, site)} />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, site)} />
+    <meta property="og:image" content={new URL('/uploads/Mendelius05-bg.png', site)} />
+    <Font cssVariable="--font-body" preload={[{ weight: '400', style: 'normal' }]} />
+    <Font cssVariable="--font-heading" preload={[{ weight: '400' }]} />
+    <Font cssVariable="--font-ui" />
+  </head>
+  <body id="top">
+    <Header lang={lang} current={translationKey} switcher={switcher} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <a class="back-top" href="#top" title={t.backToTop}><Icon name="up" /></a>
+    <CookieNotice lang={lang} />
+
+    <script>
+      const backTop = document.querySelector('.back-top')!;
+      const onScroll = () => backTop.classList.toggle('visible', window.scrollY > 200);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
+  </body>
+</html>

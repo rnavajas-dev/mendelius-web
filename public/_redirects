@@ -1,0 +1,2 @@
+# Old WordPress media URLs (Netlify / Cloudflare Pages format)
+/wp-content/uploads/*  /uploads/:splat  301

@@ -1,48 +1,67 @@
-# Mendelius Web
+# Mendelius
 
-Static website for [Mendelius](https://www.mendelius.com), the educational card game to learn Mendelian genetics. Migrated from WordPress to a static site built with [Astro](https://astro.build).
-
-## Features
-
-- **4 languages**: Spanish, English, French and German. All content lives in Markdown under `src/content/{es,en,fr,de}`.
-- **Clean routes**: Spanish pages use flat URLs (`/juego/instrucciones/`) and the other languages are prefixed (`/en/game-rules/`, `/fr/regle-du-jeu/`, `/de/spielanleitung/`). Locale home pages live at `/`, `/en/`, `/fr/` and `/de/`.
-- **Localized links**: the language switcher (`ES/EN/FR/DE`) links the same page in each language, with `hreflang` and canonical tags.
-- **Web game**: the game app is mirrored under `public/game/` and served at `/game/` (reserved for the host, outside the content pages).
-- **Bestiary & social**: the Bestiary links to the Flickr album; social links (Twitter/Facebook) live in the footer.
-
-## Project structure
-
-```text
-/
-├── public/
-│   ├── assets/          # images, PDFs and resources downloaded from WP
-│   └── game/            # web game app
-├── scripts/
-│   └── extract.mjs      # extracts pages and assets from WordPress to Markdown
-├── src/
-│   ├── content/         # `pages` collection (Markdown per language)
-│   ├── layouts/
-│   │   └── Base.astro   # header, menu, language switcher, footer, SEO
-│   ├── lib/
-│   │   └── site.ts      # locales, routes, social links, Bestiary
-│   ├── pages/
-│   │   └── [...slug].astro  # static generation of every route
-│   └── styles/
-│       └── global.css
-└── package.json
-```
+Static version of [mendelius.com](https://www.mendelius.com), built with [Astro](https://astro.build). Spanish, English, French and German.
 
 ## Commands
 
-| Command                       | Action                                    |
-| :---------------------------- | :---------------------------------------- |
-| `npm install`                 | Install dependencies                      |
-| `npm run dev`                 | Start the local dev server at `localhost:4321` |
-| `npm run build`               | Build the static site to `./dist/`        |
-| `npm run preview`             | Preview the production build locally      |
-| `npm run astro ...`           | Astro CLI                                 |
-| `node scripts/extract.mjs`    | Re-extract content and assets from WordPress |
+```bash
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm build     # static site in dist/
+pnpm preview   # serve dist/
+```
 
-## Deployment
+## Where things live
 
-Automatic deployment to GitHub Pages via the workflow in `.github/workflows/deploy.yml` (triggered on `push` to `main`). The site is published under the `www.mendelius.com` domain (`CNAME` file), with absolute URLs defined in `astro.config.mjs` and `src/lib/site.ts`.
+| What | Where |
+| --- | --- |
+| Page texts (one Markdown file per page) | `src/content/pages/{es,en,fr,de}/` |
+| Home of each language (tagline, button, video) | `src/content/home/{lang}.json` |
+| Menus, interface texts, social links | `src/i18n.ts` |
+| Header, footer, cookie notice… | `src/components/` |
+| Styles | `src/styles/global.css` |
+| Images and PDFs | `public/uploads/` |
+
+### Pages and URLs
+
+The file path is the URL. Spanish is the default language and has no prefix:
+
+- `src/content/pages/es/juego/instrucciones.md` → `/juego/instrucciones/`
+- `src/content/pages/en/game-rules.md` → `/en/game-rules/`
+
+Each page has a `title` and a `translationKey`. Translations of the same page share the key, which is how the
+language switcher and the menus find them. When a page has no translation, the switcher goes to that language's home.
+
+### Content blocks
+
+Pages are plain Markdown with a few HTML blocks for the original layout:
+
+```html
+<div class="cols cols-2">   <!-- also cols-3, cols-4 and cols-2-1 -->
+<div>
+
+Markdown of the first column
+
+</div>
+<div>
+
+Markdown of the second column
+
+</div>
+</div>
+```
+
+Also available: `<div class="alert alert-success">`, `<div class="video"><iframe …></div>`, `<div class="gallery">`,
+`<a class="button" href="…">`, `<a class="more-link" href="…">`, `<span class="dropcap">M</span>`,
+`<img class="alignleft|alignright" …>` and `class="center"` on headings and paragraphs.
+
+## Deploying
+
+`dist/` can be uploaded to any static host. Notes:
+
+- The old home URLs (`/en/home-en/`, `/fr/home-fr/`, `/de/home-du/`) redirect to `/en/`, `/fr/`, `/de/`.
+- Old media URLs (`/wp-content/uploads/…`) now live in `/uploads/…`. `public/_redirects` redirects them on Netlify and
+  Cloudflare Pages; on other hosts (nginx, Apache) add the equivalent rule.
+- The online game is not part of this project: the four "Jugar Online" pages embed `https://www.mendelius.com/game/`,
+  so keep that folder on the server (or change the iframe in those pages).
+- Fonts (Open Sans, Rokkitt, Raleway) are downloaded from Google Fonts at build time and served from the site itself.

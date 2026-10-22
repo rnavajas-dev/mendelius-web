@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+import { homeUrl, languages, langs, ui, type Lang } from '../i18n';
+import { urlFor } from '../lib/pages';
+
+interface Props {
+  lang: Lang;
+  /** translationKey of the current page */
+  current: string;
+  /** Where each language entry of the switcher points to */
+  switcher: Record<Lang, string>;
+}
+
+const { lang, current, switcher } = Astro.props;
+const t = ui[lang];
+
+const items = t.nav.map((item) => ({
+  ...item,
+  url: item.href ?? urlFor(lang, item.key!),
+  external: Boolean(item.href),
+  active: item.key === current,
+  children: item.children?.map((child) => ({ ...child, url: urlFor(lang, child.key!) })),
+}));
+---
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="wrapper">
+      <form class="search" action="https://www.google.com/search" role="search">
+        <input type="hidden" name="as_sitesearch" value="mendelius.com" />
+        <input id="search" class="search-input" type="search" name="q" placeholder={t.search} aria-label={t.search} />
+        <label for="search" class="search-icon" title={t.search}><Icon name="search" /></label>
+      </form>
+    </div>
+  </div>
+
+  <div class="header-bottom">
+    <div class="wrapper">
+      <a class="logo" href={homeUrl(lang)}>
+        <img src="/uploads/2016/04/encabezado32.png" alt="Mendelius" width="210" height="101" />
+      </a>
+
+      <nav class="main-nav">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu">{t.menu}</button>
+        <ul id="main-menu" class="menu">
+          {
+            items.map((item) => (
+              <li class:list={{ active: item.active, 'has-children': item.children }}>
+                <a href={item.url} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener' : undefined}>
+                  {item.icon && <Icon name={item.icon} class="menu-icon" />}
+                  <span>{item.label}</span>
+                </a>
+                {item.children && (
+                  <ul class="sub-menu">
+                    {item.children.map((child) => (
+                      <li class:list={{ active: child.key === current }}>
+                        <a href={child.url}>{child.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))
+          }
+          <li class="has-children lang-menu">
+            <a href={switcher[lang]} hreflang={lang}>
+              <img class="menu-icon" src={languages[lang].flag} alt="" width="16" height="11" />
+              <span>{languages[lang].name}</span>
+            </a>
+            <ul class="sub-menu">
+              {
+                langs.map((l) => (
+                  <li class:list={{ active: l === lang }}>
+                    <a href={switcher[l]} hreflang={l} lang={l}>
+                      <img src={languages[l].flag} alt="" width="16" height="11" />
+                      {languages[l].name}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle')!;
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  });
+</script>
