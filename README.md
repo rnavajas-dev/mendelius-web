@@ -69,6 +69,5 @@ To try the subpath build locally: `BASE_PATH=/mendelius-web pnpm build`.
 - The old home URLs (`/en/home-en/`, `/fr/home-fr/`, `/de/home-du/`) redirect to `/en/`, `/fr/`, `/de/`.
 - Old media URLs (`/wp-content/uploads/…`) now live in `/uploads/…`. `public/_redirects` redirects them on Netlify and
   Cloudflare Pages; on other hosts (nginx, Apache) add the equivalent rule.
-- The online game is not part of this project: the four "Jugar Online" pages embed `https://www.mendelius.com/game/`,
-  so keep that folder on the server (or change the iframe in those pages).
+- The "Jugar Online" pages were removed; their old URLs redirect to the game page of each language.
 - Fonts (Open Sans, Rokkitt, Raleway) are downloaded from Google Fonts at build time and served from the site itself.

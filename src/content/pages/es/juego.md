@@ -9,7 +9,7 @@ translationKey: game
 
 [<img src="/uploads/mandelius01-1086x529.jpg" alt="mandelius01" width="806" height="392">](/uploads/mandelius01.jpg)
 
-<div class="cols cols-4">
+<div class="cols cols-3">
 
 <div>
 
@@ -38,16 +38,6 @@ Aprende a jugar a Mendelius.
 ¡Consigue el juego de Mendelius!
 
 <a class="more-link" href="/juego/descargas/">Accede</a>
-
-</div>
-
-<div>
-
-## [Jugar Online](/juego/jugar-online/)
-
-Juega online a Mendelius
-
-<a class="more-link" href="/juego/jugar-online/">Accede</a>
 
 </div>
 

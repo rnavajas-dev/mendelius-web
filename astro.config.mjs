@@ -20,6 +20,11 @@ export default defineConfig({
     '/en/home-en/': '/en/',
     '/fr/home-fr/': '/fr/',
     '/de/home-du/': '/de/',
+    // The online game pages were removed
+    '/juego/jugar-online/': '/juego/',
+    '/en/play-online/': '/en/game/',
+    '/fr/jouez-en-ligne/': '/fr/jeu/',
+    '/de/online-spielen/': '/de/spiel/',
   },
 
   // Same Google Fonts as the original theme, downloaded at build time and self-hosted.
