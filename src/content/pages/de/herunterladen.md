@@ -5,7 +5,7 @@ translationKey: downloads
 
 ![descargar](/uploads/descargar.jpg)
 
-<div class="cols cols-3">
+<div class="cols cols-2">
 
 <div>
 
@@ -14,16 +14,6 @@ translationKey: downloads
 Du bist nur noch einen Klick vom Abenteuer Mendelius entfernt. Nachdem du das Kartenspiel mit Spielanleitung heruntergeladen hast, musst du es nur noch ausdrucken und zuschneiden und schon kann das Spiel beginnen.
 
 <a class="button" href="/uploads/Mendelius-descargable.pdf">Kartenspiel herunterladen</a>
-
-</div>
-
-<div>
-
-### App herunterladen
-
-Alternativ kannst du die App Mendelius für dein Android-Handy oder Android-Tablet herunterladen.
-
-<a class="button" href="https://play.google.com/store/apps/details?id=com.mbellido.mendelius">App herunterladen</a>
 
 </div>
 

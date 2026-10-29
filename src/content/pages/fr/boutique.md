@@ -9,7 +9,7 @@ translationKey: shop
 
 Détails du produit : boîte en carton enveloppé par un film rétractable avec quarante cartes à jouer, y compris la carte didactique du jeu (version espagnole).
 
-## [\[Acheter\]](https://www.freakmondo.com/tienda/cartas/2543-mendelius-cartas-didacticas-juegos-de-cartas/mendelius.html)
+## [\[Acheter\]](https://www.freakmondo.com/shop/mendelius-mendelius-cartas-didacticas-60655)
 
 <div class="gallery">
 

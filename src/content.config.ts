@@ -24,6 +24,9 @@ const home = defineCollection({
     button: z.string(),
     buttonKey: z.string(), // translationKey of the page the button links to
     video: z.string(), // YouTube video id
+    // Optional second button, e.g. the association page (Spanish only)
+    extraButton: z.string().optional(),
+    extraButtonKey: z.string().optional(),
   }),
 });
 

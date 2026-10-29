@@ -15,9 +15,7 @@ translationKey: play
 
 # Jugar Online
 
-Recuerda que puedes bajarte completamente gratis Mendelius para tu móvil o tablet Android:
-
-[<img class="alignleft" src="/uploads/app_google_play-300x104.png" alt="app_google_play" width="300" height="104">](https://play.google.com/store/apps/details?id=com.mbellido.mendelius)
+Juega gratis una partida directamente desde el navegador, en el móvil que aparece a la izquierda.
 
 </div>
 

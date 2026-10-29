@@ -559,8 +559,11 @@ p {
   margin: 0;
 }
 
-.tagline .button {
-  align-self: flex-end;
+.tagline-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 15px;
 }
 
 .home-video {
@@ -605,11 +608,6 @@ p {
 
 .social a:hover {
   color: var(--red);
-}
-
-.google-play img {
-  display: block;
-  width: 140px;
 }
 
 .page-footer {

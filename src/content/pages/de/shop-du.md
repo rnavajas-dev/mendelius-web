@@ -9,7 +9,7 @@ translationKey: shop
 
 Produktdetails: Faltschachtel mit vierzig Spielkarten und Spielanleitung.
 
-## [\[Offizieller Vertriebspartner\]](https://www.freakmondo.com/tienda/cartas/2543-mendelius-cartas-didacticas-juegos-de-cartas/mendelius.html)
+## [\[Offizieller Vertriebspartner\]](https://www.freakmondo.com/shop/mendelius-mendelius-cartas-didacticas-60655)
 
 <div class="gallery">
 

@@ -7,7 +7,7 @@ translationKey: media
 
 # Publications
 
--   “Mendelius: el juego de naipes para aprender las leyes de la herencia”. Rafael Navajas-Pérez & Cristina Aznarte-Mellado. Revista Alambique, April 2019, 96:80-81. [\[Read\]](http://wpd.ugr.es/~rnavajas/wp-content/uploads/2019/03/mendelius_alambique.pdf)
+-   “Mendelius: el juego de naipes para aprender las leyes de la herencia”. Rafael Navajas-Pérez & Cristina Aznarte-Mellado. Revista Alambique, April 2019, 96:80-81. [\[Read\]](https://wpd.ugr.es/~rnavajas/PDFs/PAPERS/alambique.pdf)
 
 -   “Mendelius, el acento granadino a las leyes de la herencia”. Rafael Navajas-Pérez & Cristina Aznarte-Mellado. Revista Calle Elvira, Autumn 2014, pp. 40-43, Granada. [\[Read\]](/uploads/2017/10/calleelvira.pdf)
 
@@ -15,7 +15,7 @@ translationKey: media
 
 # Press
 
--   “La ciencia es un juego… de cartas”. Andrea G. Parra. Diario Ideal, 4 July 2014, p 12. [\[Read\]](http://mendel.ugr.es/~rnavajas/docs/ideal_mendelius.pdf)
+-   “La ciencia es un juego… de cartas”. Andrea G. Parra. Diario Ideal, 4 July 2014, p 12. [\[Read\]](https://wpd.ugr.es/~rnavajas/PDFs/TRANSFERENCIA/laciencia.pdf)
 -   “Cómo aprender genética jugando a las cartas”. Javier Yanes. Ciencias Mixtas, Blog 20Minutos, 13 June 2014. [\[Read\]](http://blogs.20minutos.es/ciencias-mixtas/2014/06/13/como-aprender-genetica-jugando-a-las-cartas/)
 -   “Un profesor de la Universidad de Granada diseña un juego de cartas para enseñar al gran público la Genética de Mendel”. UGRdivulga, 3 July 2014. [\[Read\]](http://secretariageneral.ugr.es/pages/tablon/*/noticias-canal-ugr/un-profesor-de-la-universidad-de-granada-disena-un-juego-de-cartas-para-ensenar-al-gran-publico-la-genetica-de-mendel#.VA8RmbGiKad)
 -   “La genética de Mendel, un juego de niños”. Rita M. Marín. Diario ABC, 4 July 2014. [\[Read\]](http://sevilla.abc.es/andalucia/granada/20140704/sevi-genetica-mendel-juego-ninos-201407041258.html)

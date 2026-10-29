@@ -19,7 +19,14 @@ const home = (await getEntry('home', lang))!.data;
         <h2>{home.title}</h2>
         <p>{home.text}</p>
       </div>
-      <a class="button" href={urlFor(lang, home.buttonKey)}>{home.button}</a>
+      <div class="tagline-buttons">
+        {
+          home.extraButton && home.extraButtonKey && (
+            <a class="button" href={urlFor(lang, home.extraButtonKey)}>{home.extraButton}</a>
+          )
+        }
+        <a class="button" href={urlFor(lang, home.buttonKey)}>{home.button}</a>
+      </div>
     </section>
 
     <div class="video home-video">

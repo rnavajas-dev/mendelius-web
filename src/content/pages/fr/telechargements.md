@@ -5,7 +5,7 @@ translationKey: downloads
 
 ![descargar](/uploads/descargar.jpg)
 
-<div class="cols cols-3">
+<div class="cols cols-2">
 
 <div>
 
@@ -14,16 +14,6 @@ translationKey: downloads
 Vous n’êtes qu’à un clic de commencer l’aventure Mendelius. Téléchargez le jeu avec la règle du jeu. Tout ce que vous avez à faire est d’imprimer, de découper et de commencer à jouer.
 
 <a class="button" href="/uploads/2019/06/Mendelius-descargable-FR.pdf">Télécharger le jeu</a>
-
-</div>
-
-<div>
-
-### **Téléchargez l’application**
-
-Vous pouvez également télécharger l’application Mendelius pour votre téléphone portable ou votre tablette Android.
-
-<a class="button" href="https://play.google.com/store/apps/details?id=com.mbellido.mendelius">Télécharger l’application</a>
 
 </div>
 

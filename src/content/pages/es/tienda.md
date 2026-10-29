@@ -9,7 +9,7 @@ translationKey: shop
 
 Detalles del producto: caja de cartón retractilada con cuarenta naipes incluyendo instrucciones de juego.
 
-## [\[Ir a la tienda\]](https://www.freakmondo.com/tienda/cartas/2543-mendelius-cartas-didacticas-juegos-de-cartas/mendelius.html)
+## [\[Ir a la tienda\]](https://www.freakmondo.com/shop/mendelius-mendelius-cartas-didacticas-60655)
 
 <div class="gallery">
 

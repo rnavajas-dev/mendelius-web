@@ -17,7 +17,6 @@ export const links = {
   bestiary: 'https://www.flickr.com/photos/118718979@N03/',
   twitter: 'https://twitter.com/_Mendelius',
   facebook: 'https://www.facebook.com/mendelius',
-  googlePlay: 'https://play.google.com/store/apps/details?id=com.mbellido.mendelius',
   privacy: 'https://github.com/Mendelius/Mendelius-privacy-policy/blob/master/privacy.html',
 };
 

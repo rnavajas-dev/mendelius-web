@@ -9,7 +9,7 @@ translationKey: shop
 
 Product details: cardboard box with 40 playing cards and game instructions (Spanish version).
 
-## [\[Buy\]](https://www.freakmondo.com/tienda/cartas/2543-mendelius-cartas-didacticas-juegos-de-cartas/mendelius.html)
+## [\[Buy\]](https://www.freakmondo.com/shop/mendelius-mendelius-cartas-didacticas-60655)
 
 <div class="gallery">
 
