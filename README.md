@@ -55,6 +55,9 @@ Also available: `<div class="alert alert-success">`, `<div class="video"><iframe
 `<a class="button" href="…">`, `<a class="more-link" href="…">`, `<span class="dropcap">M</span>`,
 `<img class="alignleft|alignright" …>` and `class="center"` on headings and paragraphs.
 
+Links to other sites and to files in `/uploads/` (PDFs, images) open in a new tab on their own
+(`scripts/external-links.mjs`), so plain Markdown links are enough.
+
 ## Deploying
 
 Every push to `main` publishes the site on GitHub Pages (`.github/workflows/deploy.yml`), currently at
