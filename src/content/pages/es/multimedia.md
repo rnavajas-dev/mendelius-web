@@ -7,7 +7,7 @@ translationKey: media
 
 # Publicaciones
 
--   «Mendelius: el juego de naipes para aprender las leyes de la herencia”. Rafael Navajas-Pérez & Cristina Aznarte-Mellado. Revista Alambique, abril 2019, 96:80-81. [\[Leer\]](https://wpd.ugr.es/~rnavajas/PDFs/PAPERS/alambique.pdf)
+-   «Mendelius: el juego de naipes para aprender las leyes de la herencia”. Rafael Navajas-Pérez & Cristina Aznarte-Mellado. Revista Alambique, abril 2019, 96:80-81. [\[Leer\]](/uploads/prensa/alambique-2019.pdf)
 
 -   «Mendelius, el acento granadino a las leyes de la herencia”. Rafael Navajas-Pérez & Cristina Aznarte-Mellado. Revista Calle Elvira, Otoño 2014, pp. 40-43, Granada. [\[Leer\]](/uploads/2017/10/calleelvira.pdf)
 
@@ -15,9 +15,9 @@ translationKey: media
 
 # Prensa
 
--   “La ciencia es un juego… de cartas». Andrea G. Parra. Diario Ideal, 4 julio 2014, p 12. [\[Leer\]](https://wpd.ugr.es/~rnavajas/PDFs/TRANSFERENCIA/laciencia.pdf)
+-   “La ciencia es un juego… de cartas». Andrea G. Parra. Diario Ideal, 4 julio 2014, p 12. [\[Leer\]](/uploads/prensa/ideal-2014-07-04.pdf)
 -   “Cómo aprender genética jugando a las cartas». Javier Yanes. Ciencias Mixtas, Blog 20Minutos, 13 junio 2014. [\[Leer\]](http://blogs.20minutos.es/ciencias-mixtas/2014/06/13/como-aprender-genetica-jugando-a-las-cartas/)
--   «Un profesor de la Universidad de Granada diseña un juego de cartas para enseñar al gran público la Genética de Mendel». UGRdivulga, 3 julio 2014. [\[Leer\]](http://secretariageneral.ugr.es/pages/tablon/*/noticias-canal-ugr/un-profesor-de-la-universidad-de-granada-disena-un-juego-de-cartas-para-ensenar-al-gran-publico-la-genetica-de-mendel#.VA8RmbGiKad)
+-   «Un profesor de la Universidad de Granada diseña un juego de cartas para enseñar al gran público la Genética de Mendel». UGRdivulga, 3 julio 2014. [\[Leer\]](https://canal.ugr.es/prensa-y-comunicacion/noticias-ciencias-ugr/ciencias-de-la-vida/un-profesor-de-la-universidad-de-granada-disena-un-juego-de-cartas-para-ensenar-al-gran-publico-la-genetica-de-mendel/)
 -   «La genética de Mendel, un juego de niños». Rita M. Marín. Diario ABC, 4 julio 2014. [\[Leer\]](http://sevilla.abc.es/andalucia/granada/20140704/sevi-genetica-mendel-juego-ninos-201407041258.html)
 
 # Radio

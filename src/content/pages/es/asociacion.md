@@ -23,7 +23,7 @@ Las actividades desarrolladas por el equipo de Mendelius han dado lugar a múlti
 
 ### **PUBLICACIONES:**
 
--   Rafael Navajas-Pérez & Cristina Aznarte-Mellado. (2019). *Mendelius: el juego de naipes para aprender las leyes de la herencia*. Revista Alambique, abril 2019, 96:80-81. [\[PDF\]](https://wpd.ugr.es/~rnavajas/PDFs/PAPERS/alambique.pdf)
+-   Rafael Navajas-Pérez & Cristina Aznarte-Mellado. (2019). *Mendelius: el juego de naipes para aprender las leyes de la herencia*. Revista Alambique, abril 2019, 96:80-81. [\[PDF\]](/uploads/prensa/alambique-2019.pdf)
 -   Rafael Navajas-Pérez & Cristina Aznarte-Mellado. (2014). *Mendelius, el acento granadino a las leyes de la herencia*. Revista Calle Elvira, Otoño 2014, pp. 40-43, Granada. [\[PDF\]](https://wpd.ugr.es/~rnavajas/PDFs/OTROS/calleelvira.pdf)
 
 ### **ACTIVIDADES DE DIVULGACIÓN Y CONGRESOS DOCENTES:**
@@ -111,7 +111,7 @@ Mendelius ha aparecido en numerosas ocasiones en distintos medios de comunicaci�
 
 -   *La genética de Mendel, un juego de niños*. Diario ABC, 4 julio 2014. [(prensa)](https://www.abc.es/espana/andalucia/granada/20140704/sevi-genetica-mendel-juego-ninos-201407041258.html)
 -   *Cómo aprender genética jugando a las cartas*. Blog 20Minutos, 13 junio 2014. [(prensa)](https://www.20minutos.es/ciencia/blogs/ciencias-mixtas/como-aprender-genetica-jugando-las-cartas-5558237/)
--   *La ciencia es un juego… de cartas*. Diario Ideal, 4 julio 2014, p 12. [(prensa)](https://wpd.ugr.es/~rnavajas/PDFs/TRANSFERENCIA/laciencia.pdf)
+-   *La ciencia es un juego… de cartas*. Diario Ideal, 4 julio 2014, p 12. [(prensa)](/uploads/prensa/ideal-2014-07-04.pdf)
 -   *Mendelius en La Voz de la Tarde*. La Voz de Granada, 2 octubre 2014. [(radio)](https://soundcloud.com/cristina-a-5/mendelius-en-la-voz-de-la-tarde-un-programa-de-radio-de-la-voz-de-granada)
 -   *¿Desaparecerán los pelirrojos?* La Noche de Cope, 26 julio 2014. [(radio)](https://soundcloud.com/cristina-a-5/es-posible-que-desaparezcan-los-pelirrojos-entrevista-a-rafael-navajas-perez-cadena-cope)
 -   *Jugando con los genes*. Con-Ciencia, Canal Sur, 7 diciembre 2014. [(televisión)](https://youtu.be/sdpf0q30A4M?si=QVX9SPDaeUCNt_5Y)
