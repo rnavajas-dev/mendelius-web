@@ -4,7 +4,7 @@ import basePath from './scripts/base-path.mjs';
 import externalLinks from './scripts/external-links.mjs';
 
 export default defineConfig({
-  site: 'https://www.mendelius.com',
+  site: 'https://rnavajas-dev.github.io/mendelius-web/',
   trailingSlash: 'always',
 
   // externalLinks opens other sites and /uploads/ files in a new tab.
